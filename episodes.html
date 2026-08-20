@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSN Sponsor Hub — Episodes</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="brand"><span class="badge">⚽</span> One Soccer Nation — Sponsor Hub</div>
+  <div class="navlinks">
+    <a href="index.html">Overview</a>
+    <a href="episodes.html" class="active">Episodes</a>
+    <a href="audience.html">Audience</a>
+    <a href="sponsors.html">Sponsors</a>
+  </div>
+</nav>
+
+<div class="hero" style="padding:28px 20px 40px;">
+  <div class="hero-inner">
+    <p class="hero-title" style="font-size:24px;">Episode-by-episode performance</p>
+    <p class="hero-sub">Every download, completion rate, and sponsor click — tracked per episode.</p>
+  </div>
+</div>
+
+<div class="page">
+  <div class="card">
+    <div class="header">
+      <p class="title">Episode performance</p>
+      <span class="period">Last 12 episodes</span>
+    </div>
+    <p class="subtitle">Every episode's downloads, listener retention, and sponsor engagement in one view.</p>
+    <hr>
+    <div class="legend">
+      <span><span class="dot" style="background:#2a6fdb"></span>Downloads</span>
+      <span><span class="dot" style="background:#16a673"></span>Sponsor clicks</span>
+    </div>
+    <div class="chart-wrap tall">
+      <canvas id="trendChart" role="img" aria-label="Line chart of downloads and sponsor clicks over the last 12 episodes"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="section-title">Episode breakdown</p>
+    <table>
+      <tr><th>Episode</th><th>Downloads</th><th>Completion</th><th>Sponsor clicks</th><th>Trend</th></tr>
+      <tr><td>Ep 301 — Transfer Deadline Special</td><td>24,000</td><td>74%</td><td>1,700</td><td class="trend-up">▲ 22%</td></tr>
+      <tr><td>Ep 300 — 300th Episode Live Show</td><td>19,600</td><td>71%</td><td>1,180</td><td class="trend-up">▲ 8%</td></tr>
+      <tr><td>Ep 299 — European Nights Recap</td><td>21,400</td><td>70%</td><td>1,290</td><td class="trend-up">▲ 25%</td></tr>
+      <tr><td>Ep 298 — Youth Academy Deep Dive</td><td>17,100</td><td>63%</td><td>1,020</td><td class="trend-down">▼ 6%</td></tr>
+      <tr><td>Ep 297 — Manager Merry-Go-Round</td><td>18,200</td><td>67%</td><td>1,080</td><td class="trend-up">▲ 15%</td></tr>
+      <tr><td>Ep 296 — Season Preview Roundtable</td><td>15,800</td><td>65%</td><td>910</td><td class="trend-up">▲ 4%</td></tr>
+      <tr><td>Ep 295 — Investor Roundtable: Club Valuations</td><td>16,900</td><td>72%</td><td>1,340</td><td class="trend-up">▲ 31%</td></tr>
+      <tr><td>Ep 294 — Financial Fair Play Explained</td><td>14,200</td><td>69%</td><td>980</td><td class="trend-up">▲ 3%</td></tr>
+      <tr><td>Ep 293 — Matchday Operations</td><td>13,700</td><td>61%</td><td>710</td><td class="trend-down">▼ 4%</td></tr>
+      <tr><td>Ep 292 — Sponsorship Deep Dive</td><td>15,100</td><td>70%</td><td>1,150</td><td class="trend-up">▲ 18%</td></tr>
+      <tr><td>Ep 291 — Data & Analytics in Football</td><td>12,900</td><td>66%</td><td>820</td><td class="trend-up">▲ 6%</td></tr>
+      <tr><td>Ep 290 — Preseason Kickoff</td><td>11,600</td><td>62%</td><td>640</td><td class="trend-up">▲ 2%</td></tr>
+    </table>
+    <p class="footer">Sample figures for illustration only. Real episode data would pull directly from your hosting platform's API.</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+new Chart(document.getElementById('trendChart'), {
+  type: 'line',
+  data: {
+    labels: ['Ep 290','Ep 291','Ep 292','Ep 293','Ep 294','Ep 295','Ep 296','Ep 297','Ep 298','Ep 299','Ep 300','Ep 301'],
+    datasets: [
+      { label: 'Downloads', data: [11600,12900,15100,13700,14200,16900,15800,18200,17100,21400,19600,24000], borderColor: '#2a6fdb', backgroundColor: 'rgba(42,120,214,0.08)', fill: true, tension: 0.35, yAxisID: 'y', pointRadius: 3 },
+      { label: 'Sponsor clicks', data: [640,820,1150,710,980,1340,910,1080,1020,1290,1180,1700], borderColor: '#16a673', backgroundColor: 'rgba(27,175,122,0.08)', fill: true, tension: 0.35, yAxisID: 'y1', pointRadius: 3 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { backgroundColor: '#16160f', padding: 10, callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toLocaleString() } }
+    },
+    scales: {
+      y: { beginAtZero: true, ticks: { color: '#9b9a91', font: { size: 11 } }, grid: { color: '#eeece3' } },
+      y1: { display: false, beginAtZero: true },
+      x: { ticks: { color: '#9b9a91', font: { size: 10 } }, grid: { display: false } }
+    }
+  }
+});
+</script>
+</body>
+</html>
